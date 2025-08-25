@@ -68,11 +68,35 @@ public class MainActivity extends AppCompatActivity {
             }
 
 
-            case("Kg"):
+            case("Kg")://Entrada Kg
+                switch (unidade_out) {
+                    case ("Kg"):
+                        return valor;
+                    case ("g"):
+                        return valor*(float)1000;
+                    case ("Lb"):
+                        return valor*(float)2.20;
+                }
                 break;
             case("g"):
+                switch (unidade_out) {
+                    case ("Kg"):
+                        return valor*(float)0.001;
+                    case ("g"):
+                        return valor;
+                    case ("Lb"):
+                        return valor*(float)0.0022;
+                }
                 break;
             case("Lb"):
+                switch (unidade_out) {
+                    case ("Kg"):
+                        return valor*(float)0.45;
+                    case ("g"):
+                        return valor*(float)453.59;
+                    case ("Lb"):
+                        return valor;
+                }
                 break;
 
 
@@ -110,6 +134,7 @@ public class MainActivity extends AppCompatActivity {
         String[] unidades_peso = new String[]{"Kg","g","Lb"};
 
         EditText txt_input_valor = findViewById(R.id.txt_input_valor);
+        txt_input_valor.setText("0");
 
 
 
@@ -164,6 +189,28 @@ public class MainActivity extends AppCompatActivity {
                 }
         );
 
+        unidade_in.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                Float resultado = converteUnidade(unidade_in.getSelectedItem().toString(),unidade_out.getSelectedItem().toString(),Float.parseFloat(txt_input_valor.getText().toString()));
+                txt_output.setText(resultado.toString());
+            }
 
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {}
+
+        });
+
+        unidade_out.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                Float resultado = converteUnidade(unidade_in.getSelectedItem().toString(),unidade_out.getSelectedItem().toString(),Float.parseFloat(txt_input_valor.getText().toString()));
+                txt_output.setText(resultado.toString());
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {}
+
+        });
     }
 }
